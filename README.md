@@ -76,7 +76,7 @@ iwatchr ./src --watch ./assets "npm run build"
 | `--debounce <MS>` | — | `500` | Milliseconds to wait after the last event before running |
 | `--ignore <PATTERN>` | `-i` | — | Glob pattern to ignore (repeatable). `.git/**` is always ignored |
 | `--help` | `-h` | — | Print help |
-| `--version` | `-V` | — | Print version |
+| `--version` | `-V`, `-v` | — | Print version |
 
 ---
 

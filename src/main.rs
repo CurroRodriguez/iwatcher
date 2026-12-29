@@ -5,12 +5,6 @@ use iwatchr::{runner, watcher};
 fn main() {
     let args = Args::parse();
 
-    // Handle -v / --version before resolve() consumes args.
-    if args.version {
-        println!("{} {}", env!("CARGO_PKG_NAME"), env!("CARGO_PKG_VERSION"));
-        std::process::exit(0);
-    }
-
     let config = match args.resolve() {
         Ok(c) => c,
         Err(e) => {
