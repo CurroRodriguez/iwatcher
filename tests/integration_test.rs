@@ -22,6 +22,23 @@ fn parse(args: &[&str]) -> Args {
 use clap::Parser;
 
 #[test]
+fn cli_version_prints_package_metadata_and_exits_successfully() {
+    let expected = format!("{} {}", env!("CARGO_PKG_NAME"), env!("CARGO_PKG_VERSION"));
+    for flag in ["--version", "-v", "-V"] {
+        let output = std::process::Command::new(env!("CARGO_BIN_EXE_iwatchr"))
+            .arg(flag)
+            .output()
+            .expect("run iwatchr");
+        assert!(output.status.success(), "{flag}: {output:?}");
+        assert!(output.stderr.is_empty(), "{flag}: {output:?}");
+        assert_eq!(
+            String::from_utf8(output.stdout).unwrap().trim_end(),
+            expected
+        );
+    }
+}
+
+#[test]
 fn cli_positional_dirs_and_command_resolve() {
     let config = parse(&["./src", "./lib", "cargo test"]).resolve().unwrap();
     assert_eq!(config.command, "cargo test");
